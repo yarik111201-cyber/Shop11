@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOP ФИЗОВ — Магазин</title>
+    <style>
+        :root {
+            --bg-color: #0f0c29;
+            --main-purple: #6a11cb;
+            --light-purple: #2575fc;
+            --glass: rgba(255, 255, 255, 0.07);
+            --accent: #a18cd1;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background: #0f0c29;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Анимированный фон */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #6a11cb);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Анимация входа */
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: #0f0c29;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease 2.5s forwards;
+        }
+
+        .intro-text {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #a18cd1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: zoomIn 1.5s ease forwards;
+            text-align: center;
+        }
+
+        @keyframes zoomIn {
+            0% { opacity: 0; transform: scale(0.5); filter: blur(10px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+        /* Контент */
+        .main-content {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center; /* Центрирование всех текстов */
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: slideUp 1s ease 3s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { margin-bottom: 30px; font-weight: 600; font-size: 1.5rem; }
+
+        .option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: block; /* Для центрирования */
+        }
+
+        .option:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .option.selected {
+            background: var(--main-purple);
+            border-color: white;
+            box-shadow: 0 0 20px rgba(106, 17, 203, 0.5);
+        }
+
+        .price { display: block; font-size: 0.9rem; color: var(--accent); margin-top: 5px; }
+        .selected .price { color: #eee; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            color: white;
+            text-align: center; /* Текст внутри инпута по центру */
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .btn-send {
+            background: linear-gradient(45deg, var(--main-purple), var(--light-purple));
+            color: white;
+        }
+
+        .btn-send:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        .btn-contact {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        /* Модальное окно */
+        #modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: var(--glass);
+            border: 1px solid var(--accent);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 300px;
+            animation: modalIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal h3 { color: var(--accent); margin-top: 0; }
+        .modal p { font-size: 1.1rem; line-height: 1.4; }
+
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <div id="intro">
+        <div class="intro-text">SHOP ФИЗОВ</div>
+    </div>
+
+    <div id="modal-overlay" onclick="closeModal()">
+        <div class="modal">
+            <h3>Успешно!</h3>
+            <p>Ваша заявка принята.<br>С вами скоро свяжутся.</p>
+            <button class="btn btn-send" style="margin-top: 20px; width: auto; padding: 10px 30px;">ОК</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h2>ВЫБОР ТОВАРА</h2>
+
+            <div class="option" onclick="selectItem(this, '1 год отлеги', '120р')">
+                <b>1 год отлеги</b>
+                <span class="price">120р</span>
+            </div>
+            <div class="option" onclick="selectItem(this, 'Новорег', '26р')">
+                <b>Новорег</b>
+                <span class="price">26р</span>
+            </div>
+            <div class="option" onclick="selectItem(this, '+7 номер', '200р')">
+                <b>Номер +7</b>
+                <span class="price">200р</span>
+            </div>
+            <div class="option" onclick="selectItem(this, 'С отлегой', 'Договорная')">
+                <b>С отлегой</b>
+                <span class="price">Договорная</span>
+            </div>
+
+            <input type="text" id="tgUser" placeholder="@username">
+
+            <button class="btn btn-send" onclick="sendOrder()">Отправить заявку</button>
+            <a href="https://t.me/seller_numbers_telegram" class="btn btn-contact" target="_blank">Связаться напрямую</a>
+        </div>
+    </div>
+
+    <script>
+        let selectedProduct = "";
+
+        function selectItem(el, name, price) {
+            document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedProduct = `${name} (${price})`;
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        async function sendOrder() {
+            const user = document.getElementById('tgUser').value;
+            
+            if (!selectedProduct) return alert("Пожалуйста, выберите товар!");
+            if (!user) return alert("Введите ваш контакт!");
+
+            const token = "8511523290:AAEUwaWq4rGk8Q_Lx9lDTAzG4wxfF10wKd8";
+            const chat_id = "7722377402";
+            const message = `🚀 ЗАКАЗ\n\n🛍 Товар: ${selectedProduct}\n👤 Клиент: ${user}`;
+
+            const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(message)}`;
+
+            try {
+                const res = await fetch(url);
+                if (res.ok) {
+                    document.getElementById('modal-overlay').style.display = 'flex';
+                    document.getElementById('tgUser').value = "";
+                } else {
+                    alert("Ошибка. Проверьте настройки бота.");
+                }
+            } catch (e) {
+                alert("Ошибка сети.");
+            }
+        }
+    </script>
+</body>
+</html>
